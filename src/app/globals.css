@@ -3,12 +3,20 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /* Fluid hero dimensions: interpolate from 375px → 1440px viewport */
+  --hero-h:           clamp(635px, calc(560.7px + 19.91vw), 847px);
+  --hero-px:          clamp(1rem,  calc(0.647rem + 1.503vw), 2rem);
+  --hero-content-top: clamp(270px, calc(249.2px + 5.54vw),  329px);
+  --hero-desc-mt:     clamp(0px,   calc(24px * (1 - (100vw - 375px) / 1065px)), 24px);
+  /* Hero name: 96px at 375px → 198px at 1920px */
+  --hero-name-fs:     clamp(96px,  calc(71.24px + 6.6vw), 198px);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -22,5 +30,11 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), sans-serif;
+}
+
+
+.hero-bg {
+  /* Fluid zoom: 1.4× at 375px → 1.7× at 1440px */
+  scale: clamp(1.4, calc(1.4 + 0.3 * (100vw - 375px) / 1065px), 1.7);
 }
